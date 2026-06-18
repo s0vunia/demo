@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-head">
+    <div>
+        <h1>{{ title }}</h1>
+        <p>Основные данные заказа</p>
+    </div>
+    <a class="button secondary" href="/orders">Назад</a>
+</section>
+
+{% if error %}
+    <div class="message error">{{ error }}</div>
+{% endif %}
+
+<form class="form edit-form narrow" method="post" action="{% if order %}/orders/{{ order.id }}/edit{% else %}/orders/new{% endif %}">
+    <div class="form-grid">
+        <label>
+            <span>Номер заказа</span>
+            <input name="order_number" value="{{ values.get('order_number', order.order_number if order else '') }}" required>
+        </label>
+        <label>
+            <span>Артикулы заказа</span>
+            <input name="items_text" value="{{ values.get('items_text', '') }}" placeholder="PMEZMH, 2, BPV4MM, 2" required>
+        </label>
+        <label>
+            <span>Статус заказа</span>
+            {% set selected_status = values.get('status_id', order.status_id if order else 0) | int %}
+            <select name="status_id" required>
+                {% for status_item in statuses %}
+                    <option value="{{ status_item.id }}" {% if status_item.id == selected_status %}selected{% endif %}>{{ status_item.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            <span>Адрес пункта выдачи</span>
+            <input name="pickup_address" list="pickup-points" value="{{ values.get('pickup_address', order.pickup_point.address if order else '') }}" required>
+            <datalist id="pickup-points">
+                {% for point in pickup_points %}
+                    <option value="{{ point.address }}"></option>
+                {% endfor %}
+            </datalist>
+        </label>
+        <label>
+            <span>Клиент</span>
+            {% set selected_client = values.get('client_id', order.client_id if order else '') | int %}
+            <select name="client_id">
+                <option value="">Не выбран</option>
+                {% for client in clients %}
+                    <option value="{{ client.id }}" {% if client.id == selected_client %}selected{% endif %}>{{ client.full_name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            <span>Код получения</span>
+            <input name="pickup_code" value="{{ values.get('pickup_code', order.pickup_code if order else '') }}">
+        </label>
+        <label>
+            <span>Дата заказа</span>
+            <input name="order_date" type="date" value="{{ values.get('order_date', order.order_date.isoformat() if order else '') }}" required>
+        </label>
+        <label>
+            <span>Дата выдачи</span>
+            <input name="delivery_date" type="date" value="{{ values.get('delivery_date', order.delivery_date.isoformat() if order and order.delivery_date else '') }}">
+        </label>
+    </div>
+    <div class="form-actions">
+        <button class="button primary" type="submit">Сохранить</button>
+        <a class="button secondary" href="/orders">Отмена</a>
+    </div>
+</form>
+{% endblock %}

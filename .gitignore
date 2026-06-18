@@ -1,0 +1,13 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+_smoke.db
+source_assets/
+.pgdata/
+pg.log
+uvicorn.out.log
+uvicorn.err.log
+uvicorn.pid
+app/static/uploads/*
+!app/static/uploads/.gitkeep

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="login-layout">
+    <div class="login-panel">
+        <div class="login-heading">
+            <img src="/static/img/logo.png" alt="Логотип">
+            <div>
+                <h1>Вход в систему</h1>
+                <p>Введите логин и пароль из базы данных</p>
+            </div>
+        </div>
+
+        {% if error %}
+            <div class="message error">{{ error }}</div>
+        {% endif %}
+
+        <form class="form stack" method="post" action="/login">
+            <label>
+                <span>Логин</span>
+                <input name="login" value="{{ login_value or '' }}" autocomplete="username" required>
+            </label>
+            <label>
+                <span>Пароль</span>
+                <input name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button class="button primary" type="submit">Войти</button>
+        </form>
+
+        <form method="post" action="/guest" class="guest-form">
+            <button class="button secondary" type="submit">Войти как гость</button>
+        </form>
+
+        <div class="credentials">
+            <strong>Демо-вход:</strong>
+            <span>client / client123</span>
+            <span>manager / manager123</span>
+            <span>admin / admin123</span>
+            <strong>Из import:</strong>
+            <span>94d5ous@gmail.com / uzWC67</span>
+            <span>1diph5e@tutanota.com / 8ntwUp</span>
+            <span>5d4zbu@tutanota.com / rwVDh9</span>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-head">
+    <div>
+        <h1>{{ title }}</h1>
+        <p>Данные товара и остатки на складе</p>
+    </div>
+    <a class="button secondary" href="/products/edit-cancel">Назад</a>
+</section>
+
+{% if error %}
+    <div class="message error">{{ error }}</div>
+{% endif %}
+
+<form class="form edit-form" method="post" enctype="multipart/form-data" action="{% if product %}/products/{{ product.id }}/edit{% else %}/products/new{% endif %}">
+    <div class="image-field">
+        <img src="{{ image_path }}" alt="Фото товара">
+        <label class="button secondary file-button">
+            Заменить фото
+            <input type="file" name="image" accept="image/*">
+        </label>
+    </div>
+
+    <div class="form-grid">
+        {% if product %}
+            <label>
+                <span>ID товара</span>
+                <input value="{{ product.id }}" readonly>
+            </label>
+        {% endif %}
+        <label>
+            <span>Артикул</span>
+            <input name="sku" value="{{ values.get('sku', product.sku if product else '') }}" required>
+        </label>
+        <label>
+            <span>Наименование</span>
+            <input name="name" value="{{ values.get('name', product.name if product else '') }}" required>
+        </label>
+        <label>
+            <span>Категория</span>
+            {% set selected_category = values.get('category_id', product.category_id if product else 0) | int %}
+            <select name="category_id" required>
+                {% for category in categories %}
+                    <option value="{{ category.id }}" {% if category.id == selected_category %}selected{% endif %}>{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            <span>Производитель</span>
+            {% set selected_manufacturer = values.get('manufacturer_id', product.manufacturer_id if product else 0) | int %}
+            <select name="manufacturer_id" required>
+                {% for manufacturer in manufacturers %}
+                    <option value="{{ manufacturer.id }}" {% if manufacturer.id == selected_manufacturer %}selected{% endif %}>{{ manufacturer.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            <span>Поставщик</span>
+            {% set selected_supplier = values.get('supplier_id', product.supplier_id if product else 0) | int %}
+            <select name="supplier_id" required>
+                {% for supplier in suppliers %}
+                    <option value="{{ supplier.id }}" {% if supplier.id == selected_supplier %}selected{% endif %}>{{ supplier.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            <span>Единица измерения</span>
+            {% set selected_unit = values.get('unit_id', product.unit_id if product else 0) | int %}
+            <select name="unit_id" required>
+                {% for unit in units %}
+                    <option value="{{ unit.id }}" {% if unit.id == selected_unit %}selected{% endif %}>{{ unit.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            <span>Цена</span>
+            <input name="price" inputmode="decimal" value="{{ values.get('price', product.price if product else '0.00') }}" required>
+        </label>
+        <label>
+            <span>Количество на складе</span>
+            <input name="stock_quantity" type="number" min="0" value="{{ values.get('stock_quantity', product.stock_quantity if product else 0) }}" required>
+        </label>
+        <label>
+            <span>Действующая скидка, %</span>
+            <input name="discount_percent" inputmode="decimal" value="{{ values.get('discount_percent', product.discount_percent if product else '0') }}" required>
+        </label>
+        <label class="wide">
+            <span>Описание</span>
+            <textarea name="description" rows="5" required>{{ values.get('description', product.description if product else '') }}</textarea>
+        </label>
+    </div>
+
+    <div class="form-actions">
+        <button class="button primary" type="submit">Сохранить</button>
+        <a class="button secondary" href="/products/edit-cancel">Отмена</a>
+    </div>
+</form>
+{% endblock %}

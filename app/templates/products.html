@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-head">
+    <div>
+        <h1>Список товаров</h1>
+        <p>Остатки, цены, скидки и поставщики строительных материалов</p>
+    </div>
+    {% if can_edit %}
+        <a class="button primary" href="/products/new">Добавить товар</a>
+    {% endif %}
+</section>
+
+{% if can_filter %}
+    <form class="toolbar" method="get" action="/products" data-auto-filter>
+        <label>
+            <span>Поиск</span>
+            <input name="search" value="{{ search }}" placeholder="Наименование, артикул, описание">
+        </label>
+        <label>
+            <span>Производитель</span>
+            <select name="manufacturer_id">
+                <option value="0">Все производители</option>
+                {% for manufacturer in manufacturers %}
+                    <option value="{{ manufacturer.id }}" {% if manufacturer.id == manufacturer_id %}selected{% endif %}>{{ manufacturer.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            <span>Сортировка</span>
+            <select name="sort">
+                <option value="" {% if not sort %}selected{% endif %}>Без сортировки</option>
+                <option value="stock" {% if sort == "stock" %}selected{% endif %}>Количество</option>
+                <option value="price" {% if sort == "price" %}selected{% endif %}>Цена</option>
+                <option value="discount" {% if sort == "discount" %}selected{% endif %}>Скидка</option>
+            </select>
+        </label>
+        <label>
+            <span>Порядок</span>
+            <select name="direction">
+                <option value="asc" {% if direction == "asc" %}selected{% endif %}>По возрастанию</option>
+                <option value="desc" {% if direction == "desc" %}selected{% endif %}>По убыванию</option>
+            </select>
+        </label>
+    </form>
+{% endif %}
+
+<div class="product-list">
+    {% for product in products %}
+        {% set discount = product.discount_percent | float %}
+        {% set final_price = (product.price | float) * (1 - discount / 100) %}
+        <article class="product-row {% if product.stock_quantity == 0 %}out-of-stock{% elif discount > 12 %}high-discount{% endif %} {% if can_edit %}editable{% endif %}" {% if can_edit %}data-edit-url="/products/{{ product.id }}/edit"{% endif %}>
+            <img class="product-image" src="{{ image(product.image_path) }}" alt="{{ product.name }}">
+            <div class="product-main">
+                <div class="product-title-line">
+                    <h2>{{ product.name }}</h2>
+                    <span class="sku">{{ product.sku }}</span>
+                </div>
+                <p>{{ product.description }}</p>
+                <dl class="product-meta">
+                    <div><dt>Категория</dt><dd>{{ product.category.name }}</dd></div>
+                    <div><dt>Производитель</dt><dd>{{ product.manufacturer.name }}</dd></div>
+                    <div><dt>Поставщик</dt><dd>{{ product.supplier.name }}</dd></div>
+                    <div><dt>Ед.</dt><dd>{{ product.unit.name }}</dd></div>
+                    <div><dt>На складе</dt><dd>{{ product.stock_quantity }}</dd></div>
+                    <div><dt>Скидка</dt><dd>{{ "%.0f"|format(discount) }}%</dd></div>
+                </dl>
+            </div>
+            <div class="product-side">
+                {% if discount > 0 %}
+                    <div class="price">
+                        <span class="old-price">{{ "%.2f"|format(product.price) }} ₽</span>
+                        <strong>{{ "%.2f"|format(final_price) }} ₽</strong>
+                    </div>
+                {% else %}
+                    <div class="price"><strong>{{ "%.2f"|format(product.price) }} ₽</strong></div>
+                {% endif %}
+                {% if can_edit %}
+                    <form method="post" action="/products/{{ product.id }}/delete" data-confirm="Удалить товар «{{ product.name }}»?">
+                        <button class="button danger" type="submit">Удалить</button>
+                    </form>
+                {% endif %}
+            </div>
+        </article>
+    {% else %}
+        <div class="empty-state">Товары не найдены</div>
+    {% endfor %}
+</div>
+{% endblock %}

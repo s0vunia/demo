@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-head">
+    <div>
+        <h1>Заказы</h1>
+        <p>Статусы, товары и пункты выдачи</p>
+    </div>
+    {% if can_edit %}
+        <a class="button primary" href="/orders/new">Добавить заказ</a>
+    {% endif %}
+</section>
+
+<div class="table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Номер</th>
+                <th>Артикулы</th>
+                <th>Статус</th>
+                <th>Клиент</th>
+                <th>Код</th>
+                <th>Пункт выдачи</th>
+                <th>Дата заказа</th>
+                <th>Дата выдачи</th>
+                {% if can_edit %}<th></th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+                <tr class="{% if can_edit %}editable{% endif %}" {% if can_edit %}data-edit-url="/orders/{{ order.id }}/edit"{% endif %}>
+                    <td>{{ order.order_number }}</td>
+                    <td>{{ order_items_text(order) }}</td>
+                    <td><span class="status-pill">{{ order.status.name }}</span></td>
+                    <td>{% if order.client %}{{ order.client.full_name }}{% else %}-{% endif %}</td>
+                    <td>{% if order.pickup_code %}{{ order.pickup_code }}{% else %}-{% endif %}</td>
+                    <td>{{ order.pickup_point.address }}</td>
+                    <td>{{ order.order_date.strftime("%d.%m.%Y") }}</td>
+                    <td>{% if order.delivery_date %}{{ order.delivery_date.strftime("%d.%m.%Y") }}{% else %}-{% endif %}</td>
+                    {% if can_edit %}
+                        <td>
+                            <form method="post" action="/orders/{{ order.id }}/delete" data-confirm="Удалить заказ {{ order.order_number }}?">
+                                <button class="button danger small" type="submit">Удалить</button>
+                            </form>
+                        </td>
+                    {% endif %}
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="{% if can_edit %}9{% else %}8{% endif %}" class="empty-cell">Заказы не найдены</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
