@@ -1,0 +1,166 @@
+<mxfile host="app.diagrams.net" modified="2026-06-19T00:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="application_algorithm" name="Алгоритм приложения">
+    <mxGraphModel dx="1422" dy="2176" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Алгоритм работы веб-приложения ООО «СтройМатериалы»" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="190" y="20" width="790" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="start" value="Начало" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="475" y="80" width="220" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="startup" value="Запуск FastAPI-приложения" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="425" y="160" width="320" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" value="Загрузка .env&lt;br&gt;Подключение к PostgreSQL&lt;br&gt;Создание таблиц и импорт данных" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="385" y="250" width="400" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="login" value="Экран входа:&lt;br&gt;ввод логина и пароля&lt;br&gt;или гостевой вход" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="400" y="370" width="370" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="guest_decision" value="Выбран&lt;br&gt;гостевой вход?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="480" y="490" width="210" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="guest_products" value="Гость:&lt;br&gt;просмотр товаров без поиска,&lt;br&gt;фильтрации и сортировки" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="70" y="510" width="300" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="auth_decision" value="Логин и пароль&lt;br&gt;верны?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="475" y="650" width="220" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="auth_error" value="Показать сообщение:&lt;br&gt;«Неверный логин или пароль»" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="800" y="680" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="role_decision" value="Определить роль&lt;br&gt;пользователя" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="470" y="830" width="230" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="client_products" value="Клиент:&lt;br&gt;просмотр товаров без поиска,&lt;br&gt;фильтрации и сортировки" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="70" y="850" width="310" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="manager_products" value="Менеджер:&lt;br&gt;товары с поиском, фильтрацией,&lt;br&gt;сортировкой; просмотр заказов" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="430" y="1030" width="310" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="admin_products" value="Администратор:&lt;br&gt;поиск, фильтрация, сортировка товаров;&lt;br&gt;добавление и редактирование товаров" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="800" y="840" width="330" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="delete_decision" value="Удаляемый товар&lt;br&gt;есть в заказе?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="855" y="980" width="220" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="delete_denied" value="Запретить удаление&lt;br&gt;и показать предупреждение" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="800" y="1140" width="330" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="admin_orders" value="Администратор:&lt;br&gt;просмотр, добавление,&lt;br&gt;редактирование и удаление заказов" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="800" y="1250" width="330" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="rights_validation" value="Проверка прав доступа&lt;br&gt;и валидация введенных данных" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="425" y="1240" width="320" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="save_refresh" value="Сохранить изменения в БД&lt;br&gt;и обновить список данных" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="425" y="1370" width="320" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="logout_decision" value="Пользователь&lt;br&gt;нажал «Выйти»?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="470" y="1490" width="230" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="clear_session" value="Очистить сессию&lt;br&gt;и открыть экран входа" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="425" y="1660" width="320" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="end" value="Конец" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="475" y="1780" width="220" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_start_startup" value="" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="start" target="startup">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_startup_db" value="" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="startup" target="db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_db_login" value="" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="db" target="login">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_login_guest_decision" value="" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="login" target="guest_decision">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_guest_yes" value="Да" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="guest_decision" target="guest_products">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_guest_no" value="Нет" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="guest_decision" target="auth_decision">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_auth_no" value="Нет" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="auth_decision" target="auth_error">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_error_login" value="" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="auth_error" target="login">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="950" y="410"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_auth_yes" value="Да" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="auth_decision" target="role_decision">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_role_client" value="Клиент" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="role_decision" target="client_products">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_role_manager" value="Менеджер" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="role_decision" target="manager_products">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_role_admin" value="Администратор" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="role_decision" target="admin_products">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_admin_products_delete" value="Удаление товара" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="admin_products" target="delete_decision">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_delete_yes" value="Да" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="delete_decision" target="delete_denied">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_delete_no" value="Нет" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="delete_decision" target="admin_orders">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_denied_orders" value="" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="delete_denied" target="admin_orders">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_guest_validation" value="" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="guest_products" target="rights_validation">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="225" y="1280"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_client_validation" value="" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="client_products" target="rights_validation">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="225" y="1280"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_manager_validation" value="" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="manager_products" target="rights_validation">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_admin_orders_validation" value="" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="admin_orders" target="rights_validation">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_validation_save" value="" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="rights_validation" target="save_refresh">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_save_logout" value="" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="save_refresh" target="logout_decision">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_logout_no" value="Нет" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="logout_decision" target="role_decision">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="1550"/>
+              <mxPoint x="250" y="890"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_logout_yes" value="Да" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="logout_decision" target="clear_session">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_clear_end" value="" style="endArrow=block;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#000000" edge="1" parent="1" source="clear_session" target="end">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
